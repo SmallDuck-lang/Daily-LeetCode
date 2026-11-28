@@ -18,20 +18,20 @@ class EventBus {
     emit(eventName, ...args) {
         if (!this.events[eventName]) return;
         this.events[eventName].forEach(callback => {
-            callback(...args)// 遍历执行所有回调
+            callback(...args)//循环执行里面的每一个回调，并把...args当成参数传进去
         })
     }
     // 3.取消订阅事件
     off(eventName, callback) {
         if (!this.events[eventName]) return;
-        // 过滤掉要取消的回调
+        //保留所有不等于callback的回调，把传进来的这个回调剔除掉。
         this.events[eventName] = this.events[eventName].filter(
-            cb => cb !== callback
+            cb => cb !== callback//不会删除this.events[eventName]这个键，只删除了这个键的值中的某个回调
         )
     }
     // 4.只触发一次事件
     once(eventName, callback) {
-        //西安定义一个临时函数，执行完自动取消自己
+        //先定义一个临时函数，执行完自动取消自己
         const tempCb = (...args) => {
             callback(...args)
             this.off(eventName, tempCb)
